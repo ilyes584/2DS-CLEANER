@@ -1,0 +1,31 @@
+
+name: Build 2DS CLEANER
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer PyInstaller
+        run: pip install pyinstaller
+
+      - name: Creer le EXE
+        run: python -m PyInstaller --onefile --windowed --name "2DS-CLEANER" main.py
+
+      - name: Recuperer le EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2DS-CLEANER-Windows
+          path: dist/2DS-CLEANER.exe
